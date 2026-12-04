@@ -186,7 +186,8 @@ const AP = {
   KIX: ['Osaka', 'Asia/Tokyo'], ICN: ['Seoul', 'Asia/Seoul'], NRT: ['Tokyo Narita', 'Asia/Tokyo'],
   MEM: ['Memphis', 'America/Chicago'], OKC: ['Oklahoma City', 'America/Chicago'],
   TPE: ['Taipei', 'Asia/Taipei'], OAK: ['Oakland', 'America/Los_Angeles'], SFO: ['San Francisco', 'America/Los_Angeles'],
-  SDF: ['Louisville', 'America/Kentucky/Louisville'], SEA: ['Seattle', 'America/Los_Angeles']
+  SDF: ['Louisville', 'America/Kentucky/Louisville'], SEA: ['Seattle', 'America/Los_Angeles'],
+  BDL: ['Hartford', 'America/New_York'], ATL: ['Atlanta', 'America/New_York']
 };
 const CS = { FX: 'FDX', DL: 'DAL', UA: 'UAL', '5X': 'UPS', AS: 'ASA', BR: 'EVA' };
 const T = s => Date.parse(s);
@@ -234,7 +235,9 @@ const TRIPS = [
     L('5X', '109', 'ANC', 'SDF', '2026-10-27T22:20Z', '2026-10-28T04:25Z', '6:05', { type: 'dh', jump: true, conn: '4:20 connection in Louisville' }),
     L('5X', '734', 'SDF', 'OKC', '2026-10-28T08:45Z', '2026-10-28T10:48Z', '2:03', { type: 'dh', jump: true })
   ]},
-  { id: 'Commute to ANC', commute: true, show: T('2026-12-06T22:30Z'), end: T('2026-12-07T05:44Z'), legs: [
+  { id: 'Commute to ANC', commute: true, show: T('2026-12-06T13:00Z'), end: T('2026-12-07T05:44Z'), legs: [
+    L('DL', '2233', 'BDL', 'ATL', '2026-12-06T13:00Z', '2026-12-06T15:42Z', '2:42', { type: 'dh', conn: '1:33 connection in Atlanta' }),
+    L('DL', '2778', 'ATL', 'MEM', '2026-12-06T17:15Z', '2026-12-06T18:37Z', '1:22', { type: 'dh', conn: '3:53 connection in Memphis' }),
     L('FX', '6018', 'MEM', 'ANC', '2026-12-06T22:30Z', '2026-12-07T05:44Z', '7:14', { type: 'dh', jump: true })
   ]},
   { id: 'Trip 79', show: T('2026-12-08T09:05Z'), end: T('2026-12-10T16:46Z'), legs: [
